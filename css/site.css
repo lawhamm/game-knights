@@ -31,6 +31,10 @@ p{margin:0 0 12px}
 .events li{background:#ffffff14;border:2px solid #ffffff33;border-radius:16px;padding:18px}
 .events .when{font-size:24px;font-weight:800;line-height:1.2}
 .events .where{opacity:.85;margin:4px 0 12px}
+.addcal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.addcal span{font-size:14px;font-weight:800;width:100%;opacity:.85}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:2px solid #ffffffb3;font-size:14px;font-weight:800;text-decoration:none;color:#fff}
+.chip:hover{background:var(--gold);border-color:var(--gold);color:#2a1308}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--gold);color:#2a1308;border:0;font-size:16px;cursor:pointer;font-family:inherit}
 .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
 .btn.small{min-height:40px;padding:0 16px;font-size:15px}

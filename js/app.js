@@ -55,12 +55,27 @@
   const fmtTime = d => new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d).replace(':00', '');
   const icsStamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
+  const icsEsc = s => String(s ?? '').replace(/[\\;,]/g, c => '\\' + c).replace(/\n/g, '\\n');
   function icsLink(ev) {
     const s = new Date(ev.start), e = new Date(ev.end);
     const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Game Knights//Site//EN', 'BEGIN:VEVENT',
       `UID:${icsStamp(s)}-gameknights`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(s)}`, `DTEND:${icsStamp(e)}`,
-      `SUMMARY:Game Knights: ${ev.title}`, `LOCATION:${ev.place}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      `SUMMARY:${icsEsc(calText(ev))}`, `LOCATION:${icsEsc(ev.place)}`, `DESCRIPTION:${icsEsc(calDetails(ev))}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+  }
+
+  // Add-to-calendar links. Google and Outlook links are undocumented but widely used formats.
+  // Times go out in UTC (Outlook mangles "+" offsets) and titles avoid "&" (Outlook shows it encoded).
+  const calText = ev => `Game Knights: ${ev.title}`;
+  const calDetails = ev => [ev.note, location.origin + location.pathname].filter(Boolean).join('\n\n');
+  function googleLink(ev) {
+    const q = new URLSearchParams({ action: 'TEMPLATE', text: calText(ev), dates: `${icsStamp(new Date(ev.start))}/${icsStamp(new Date(ev.end))}`, location: ev.place, details: calDetails(ev), ctz: TZ });
+    return `https://calendar.google.com/calendar/render?${q}`;
+  }
+  function outlookLink(ev) {
+    const utc = s => new Date(s).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const q = new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: calText(ev), startdt: utc(ev.start), enddt: utc(ev.end), location: ev.place, body: calDetails(ev) });
+    return `https://outlook.live.com/calendar/0/deeplink/compose?${q}`;
   }
 
   function drawEvents(events, site) {
@@ -71,7 +86,12 @@
       return `<li><div class="when">${esc(fmtDay(s))}</div>
         <div class="where">${esc(fmtTime(s))} to ${esc(fmtTime(en))} · ${esc(e.place)}</div>
         <p>${esc(e.note)}</p>
-        <a class="btn small ghost" data-ics="${i}" download="game-knights-${esc(e.start.slice(0, 10))}.ics" href="#">Add to my calendar</a></li>`;
+        <div class="addcal" role="group" aria-label="Add ${esc(fmtDay(s))} to your calendar">
+          <span>Add to calendar</span>
+          <a class="chip" href="${esc(googleLink(e))}" target="_blank" rel="noopener">Google</a>
+          <a class="chip" href="${esc(outlookLink(e))}" target="_blank" rel="noopener">Outlook</a>
+          <a class="chip" data-ics="${i}" download="game-knights-${esc(e.start.slice(0, 10))}.ics" href="#" title="Apple Calendar, Outlook desktop and most other apps">Apple / other</a>
+        </div></li>`;
     }).join('') : '<li>New dates coming soon. Follow us on Instagram or Discord to hear first.</li>';
     document.querySelectorAll('[data-ics]').forEach(a => { a.href = icsLink(up[+a.dataset.ics]); });
     if (site.calendarUrl) { $('calBtn').href = site.calendarUrl; $('calBtn').hidden = false; }
