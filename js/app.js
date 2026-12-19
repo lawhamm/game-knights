@@ -59,14 +59,14 @@
   function icsLink(ev) {
     const s = new Date(ev.start), e = new Date(ev.end);
     const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Game Knights//Site//EN', 'BEGIN:VEVENT',
-      `UID:${icsStamp(s)}-gameknights`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(s)}`, `DTEND:${icsStamp(e)}`,
+      `UID:${icsStamp(s)}-${ev.kind || 'event'}-gameknights`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(s)}`, `DTEND:${icsStamp(e)}`,
       `SUMMARY:${icsEsc(calText(ev))}`, `LOCATION:${icsEsc(ev.place)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
   }
 
   // Add-to-calendar links. Google and Outlook links are undocumented but widely used formats.
   // Times go out in UTC (Outlook mangles "+" offsets) and titles avoid "&" (Outlook shows it encoded).
-  const calText = ev => `Game Knights: ${ev.title}`;
+  const calText = ev => `${ev.title} (Game Knights)`;
   function googleLink(ev) {
     const q = new URLSearchParams({ action: 'TEMPLATE', text: calText(ev), dates: `${icsStamp(new Date(ev.start))}/${icsStamp(new Date(ev.end))}`, location: ev.place, ctz: TZ });
     return `https://calendar.google.com/calendar/render?${q}`;
@@ -82,8 +82,10 @@
     const up = events.filter(e => new Date(e.end) > now).sort((a, b) => new Date(a.start) - new Date(b.start));
     $('eventList').innerHTML = up.length ? up.map((e, i) => {
       const s = new Date(e.start);
-      return `<li><div class="when">${esc(fmtDay(s))}</div>
-        <div class="where">Starts at ${esc(fmtStart(s))} · ${esc(e.place)}</div>
+      const time = e.until ? `${fmtStart(s)} to ${e.until}` : `Starts at ${fmtStart(s)}`;
+      return `<li class="ev ${esc(e.kind || '')}"><div class="kind">${esc(e.title)}</div>
+        <div class="when">${esc(fmtDay(s))}</div>
+        <div class="where">${esc(time)} · ${esc(e.place)}</div>
         <p>${esc(e.note)}</p>
         <div class="addcal" role="group" aria-label="Add ${esc(fmtDay(s))} to your calendar">
           <span>Add to calendar</span>

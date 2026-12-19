@@ -1,5 +1,15 @@
 [
   {
+    "kind": "magic",
+    "title": "Magic: Casual Commander",
+    "place": "Heartwork Brewing",
+    "start": "2026-12-22T17:00:00-05:00",
+    "end": "2026-12-22T22:00:00-05:00",
+    "until": "close",
+    "note": "Informal Magic: The Gathering. Bring a Commander deck and show up whenever."
+  },
+  {
+    "kind": "games",
     "title": "Board game night",
     "place": "Sinkhole",
     "start": "2026-12-30T18:00:00-05:00",
@@ -7,6 +17,16 @@
     "note": "We'll have a bunch of games out. It's always BYOG, so bring one if you want to play it."
   },
   {
+    "kind": "magic",
+    "title": "Magic: Casual Commander",
+    "place": "Heartwork Brewing",
+    "start": "2027-01-05T17:00:00-05:00",
+    "end": "2027-01-05T22:00:00-05:00",
+    "until": "close",
+    "note": "Informal Magic: The Gathering. Bring a Commander deck and show up whenever."
+  },
+  {
+    "kind": "games",
     "title": "Board game night",
     "place": "Sinkhole",
     "start": "2027-01-13T18:00:00-05:00",
@@ -14,6 +34,16 @@
     "note": "We'll have a bunch of games out. It's always BYOG, so bring one if you want to play it."
   },
   {
+    "kind": "magic",
+    "title": "Magic: Casual Commander",
+    "place": "Heartwork Brewing",
+    "start": "2027-01-19T17:00:00-05:00",
+    "end": "2027-01-19T22:00:00-05:00",
+    "until": "close",
+    "note": "Informal Magic: The Gathering. Bring a Commander deck and show up whenever."
+  },
+  {
+    "kind": "games",
     "title": "Board game night",
     "place": "Sinkhole",
     "start": "2027-01-27T18:00:00-05:00",
@@ -21,6 +51,16 @@
     "note": "We'll have a bunch of games out. It's always BYOG, so bring one if you want to play it."
   },
   {
+    "kind": "magic",
+    "title": "Magic: Casual Commander",
+    "place": "Heartwork Brewing",
+    "start": "2027-02-02T17:00:00-05:00",
+    "end": "2027-02-02T22:00:00-05:00",
+    "until": "close",
+    "note": "Informal Magic: The Gathering. Bring a Commander deck and show up whenever."
+  },
+  {
+    "kind": "games",
     "title": "Board game night",
     "place": "Sinkhole",
     "start": "2027-02-10T18:00:00-05:00",
@@ -28,10 +68,29 @@
     "note": "We'll have a bunch of games out. It's always BYOG, so bring one if you want to play it."
   },
   {
+    "kind": "magic",
+    "title": "Magic: Casual Commander",
+    "place": "Heartwork Brewing",
+    "start": "2027-02-16T17:00:00-05:00",
+    "end": "2027-02-16T22:00:00-05:00",
+    "until": "close",
+    "note": "Informal Magic: The Gathering. Bring a Commander deck and show up whenever."
+  },
+  {
+    "kind": "games",
     "title": "Board game night",
     "place": "Sinkhole",
     "start": "2027-02-24T18:00:00-05:00",
     "end": "2027-02-24T21:00:00-05:00",
     "note": "We'll have a bunch of games out. It's always BYOG, so bring one if you want to play it."
+  },
+  {
+    "kind": "magic",
+    "title": "Magic: Casual Commander",
+    "place": "Heartwork Brewing",
+    "start": "2027-03-02T17:00:00-05:00",
+    "end": "2027-03-02T22:00:00-05:00",
+    "until": "close",
+    "note": "Informal Magic: The Gathering. Bring a Commander deck and show up whenever."
   }
 ]

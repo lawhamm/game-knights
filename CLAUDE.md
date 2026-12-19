@@ -13,7 +13,7 @@ Single-page landing hub for Game Knights, a Bloomington board game night crew. H
 - `css/site.css`: all styles. Brand tokens are the CSS variables at the top.
 - `js/app.js`: renders the round table menu, events, game cards, video reviews, game detail dialog and socials from the data files.
 - `data/site.json`: name, hook, tagline, socials, `calendarUrl` (leave empty to hide the Full calendar button).
-- `data/events.json`: upcoming nights. ISO dates with the -05:00 offset (America/New_York). Past events hide themselves.
+- `data/events.json`: upcoming nights. `kind` is `games` (board game nights, Wednesdays at Sinkhole) or `magic` (Casual Commander, off-week Tuesdays at Heartwork Brewing, styled gold). `title` shows on the card and in invites. ISO dates with the -05:00 offset (America/New_York; use -04:00 after the second Sunday in March). `end` is required for calendar invites; optional `until` (e.g. "close") replaces the card's "Starts at" line. Past events hide themselves.
 - `data/games.json`: one object per game. `id` is the URL slug (`#game-<id>`), `instagram` is the post link, `youtube` is the video link (any YouTube URL; it embeds through youtube-nocookie).
 
 ## Sections
