@@ -52,7 +52,7 @@
   }
 
   const fmtDay = d => new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric' }).format(d);
-  const fmtTime = d => new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d).replace(':00', '');
+  const fmtStart = d => new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d);
   const icsStamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
   const icsEsc = s => String(s ?? '').replace(/[\\;,]/g, c => '\\' + c).replace(/\n/g, '\\n');
@@ -60,21 +60,20 @@
     const s = new Date(ev.start), e = new Date(ev.end);
     const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Game Knights//Site//EN', 'BEGIN:VEVENT',
       `UID:${icsStamp(s)}-gameknights`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(s)}`, `DTEND:${icsStamp(e)}`,
-      `SUMMARY:${icsEsc(calText(ev))}`, `LOCATION:${icsEsc(ev.place)}`, `DESCRIPTION:${icsEsc(calDetails(ev))}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      `SUMMARY:${icsEsc(calText(ev))}`, `LOCATION:${icsEsc(ev.place)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     return URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
   }
 
   // Add-to-calendar links. Google and Outlook links are undocumented but widely used formats.
   // Times go out in UTC (Outlook mangles "+" offsets) and titles avoid "&" (Outlook shows it encoded).
   const calText = ev => `Game Knights: ${ev.title}`;
-  const calDetails = ev => [ev.note, location.origin + location.pathname].filter(Boolean).join('\n\n');
   function googleLink(ev) {
-    const q = new URLSearchParams({ action: 'TEMPLATE', text: calText(ev), dates: `${icsStamp(new Date(ev.start))}/${icsStamp(new Date(ev.end))}`, location: ev.place, details: calDetails(ev), ctz: TZ });
+    const q = new URLSearchParams({ action: 'TEMPLATE', text: calText(ev), dates: `${icsStamp(new Date(ev.start))}/${icsStamp(new Date(ev.end))}`, location: ev.place, ctz: TZ });
     return `https://calendar.google.com/calendar/render?${q}`;
   }
   function outlookLink(ev) {
     const utc = s => new Date(s).toISOString().replace(/\.\d{3}Z$/, 'Z');
-    const q = new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: calText(ev), startdt: utc(ev.start), enddt: utc(ev.end), location: ev.place, body: calDetails(ev) });
+    const q = new URLSearchParams({ path: '/calendar/action/compose', rru: 'addevent', subject: calText(ev), startdt: utc(ev.start), enddt: utc(ev.end), location: ev.place });
     return `https://outlook.live.com/calendar/0/deeplink/compose?${q}`;
   }
 
@@ -82,9 +81,9 @@
     const now = Date.now();
     const up = events.filter(e => new Date(e.end) > now).sort((a, b) => new Date(a.start) - new Date(b.start));
     $('eventList').innerHTML = up.length ? up.map((e, i) => {
-      const s = new Date(e.start), en = new Date(e.end);
+      const s = new Date(e.start);
       return `<li><div class="when">${esc(fmtDay(s))}</div>
-        <div class="where">${esc(fmtTime(s))} to ${esc(fmtTime(en))} · ${esc(e.place)}</div>
+        <div class="where">Starts at ${esc(fmtStart(s))} · ${esc(e.place)}</div>
         <p>${esc(e.note)}</p>
         <div class="addcal" role="group" aria-label="Add ${esc(fmtDay(s))} to your calendar">
           <span>Add to calendar</span>

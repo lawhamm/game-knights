@@ -18,7 +18,7 @@ Single-page landing hub for Game Knights, a Bloomington board game night crew. H
 
 ## Sections
 1. Hero with the round table menu: a top-down table, eight shield seats, each a link. Seats are defined in the `seats` array in `js/app.js`.
-2. Next game nights. Each event has Add to calendar buttons: Google, Outlook (outlook.live.com) and Apple / other (.ics download). Built in `js/app.js` (`googleLink`, `outlookLink`, `icsLink`). The Google and Outlook link formats are undocumented, so times go out in UTC and event titles should avoid "&". Optional Full calendar link.
+2. Next game nights. Each event has Add to calendar buttons: Google, Outlook (outlook.live.com) and Apple / other (.ics download). Built in `js/app.js` (`googleLink`, `outlookLink`, `icsLink`). Invites carry only title, time and place, no description. The Google and Outlook link formats are undocumented, so times go out in UTC and event titles should avoid "&". Optional Full calendar link.
 3. The shelf: game cards. Tapping one opens its detail view with our take, the Instagram post and the video review.
 4. Video reviews: lists games that have a `youtube` link, or a coming-soon panel.
 5. Reservations: coming soon.
