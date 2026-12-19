@@ -5,7 +5,7 @@ Single-page landing hub for Game Knights, a Bloomington board game night crew. H
 ## Stack
 - Plain HTML, CSS and JavaScript. No build step, no framework. Open `index.html` through any static server.
 - Content lives in `data/*.json`. Change content there, not in the HTML.
-- PWA-ready: `manifest.webmanifest`, `sw.js` (offline cache), `icons/icon.svg`. Bump `VERSION` in `sw.js` whenever you change cached files.
+- PWA-ready: `manifest.webmanifest`, `sw.js` (offline cache), `icons/icon.svg`. The service worker is network first for pages, code and data, so edits show up on the next load; fonts and icons are cache first. Bump `VERSION` in `sw.js` when you change the precached file list.
 - Hosting: GitHub Pages, published from `main` (repo root). `.nojekyll` makes Pages serve files as-is. Paths are relative, so the site works under `/game-knights/`.
 
 ## Files
