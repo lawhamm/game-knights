@@ -1,0 +1,12 @@
+{
+  "name": "Game Knights",
+  "short_name": "Game Knights",
+  "description": "Board game nights in Bloomington. Game Valiantly.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#9e1b2c",
+  "theme_color": "#9e1b2c",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

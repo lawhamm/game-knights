@@ -1,0 +1,11 @@
+{
+  "name": "Game Knights",
+  "hook": "Game Valiantly.",
+  "tagline": "Everyone gets a seat at the table.",
+  "city": "Bloomington, Indiana",
+  "calendarUrl": "",
+  "socials": [
+    { "name": "Instagram", "handle": "@gameknightsbloomington", "url": "https://www.instagram.com/gameknightsbloomington/" },
+    { "name": "Discord", "handle": "Join the server", "url": "https://discord.gg/GMwYQ7meR" }
+  ]
+}

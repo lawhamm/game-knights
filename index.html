@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Knights</title>
+<meta name="claude:search" content="The Game Knights website: board game nights in Bloomington with the hook Game Valiantly. The main menu is a round table seen from above, and each shield seat leads to a section: next game night, the game shelf, video reviews, reservations, Discord, Instagram, about and contact. Crimson, gold and oak heraldic style. A community board game and D&D landing page.">
+<meta name="description" content="Board game nights in Bloomington. Everyone gets a seat at the table. Game Valiantly.">
+<meta name="theme-color" content="#9e1b2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cinzel-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="bunting" aria-hidden="true"></div>
+  <div class="wrap hero" id="top">
+    <div class="intro">
+      <h1>Game Knights</h1>
+      <p class="hook">Game Valiantly.</p>
+      <p class="lede">Board game nights in Bloomington where everyone gets a seat at the table. New to games or deep into your fourth D&amp;D campaign, pull up a chair.</p>
+      <p class="hint">Pick a seat at the table to find your way around.</p>
+    </div>
+    <nav class="table-nav" aria-label="Main menu">
+      <svg id="table" viewBox="0 0 600 600" role="list"></svg>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="band next" id="events">
+    <div class="wrap">
+      <div class="head-row"><h2>Next game nights</h2><a class="btn small" id="calBtn" href="#" target="_blank" rel="noopener" hidden>Full calendar</a></div>
+      <ol class="events" id="eventList"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="games">
+    <div class="wrap">
+      <h2>The shelf</h2>
+      <p class="sub">Tap a game to see what we think of it, our Instagram post and, soon, our video review.</p>
+      <div class="cards" id="gameCards"></div>
+    </div>
+  </section>
+
+  <section class="band panel" id="reviews">
+    <div class="wrap">
+      <h2>Video reviews</h2>
+      <div id="videoList"></div>
+    </div>
+  </section>
+
+  <section class="band reserve" id="reserve">
+    <div class="wrap">
+      <h2>Reservations</h2>
+      <p class="badge">Coming soon</p>
+      <p>Saving a table online is on the way. Until then, message us on Instagram or Discord and we'll hold you a seat.</p>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap two">
+      <div>
+        <h2>Who we are</h2>
+        <p>Game Knights is a couple of friends with too many board games and a habit of teaching them to strangers. We host open game nights around Bloomington, and one day we'd like a place of our own: a café for board games, D&amp;D and whatever your table is into.</p>
+      </div>
+      <div>
+        <h2>The code of the table</h2>
+        <ul class="code">
+          <li><b>Everyone plays.</b> New players, old hands, solo arrivals. We'll find you a seat.</li>
+          <li><b>We teach.</b> No rulebook homework. We explain at the table.</li>
+          <li><b>Be decent.</b> Win gracefully, lose loudly, and look out for each other.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band follow" id="contact">
+  <div class="wrap">
+    <h2>Find us</h2>
+    <p>Questions, a group booking or a game you want on the table? Message us.</p>
+    <div class="socials" id="socials"></div>
+    <p class="fine">Game Knights of Bloomington</p>
+  </div>
+</footer>
+
+<dialog id="gameDialog" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <button class="close" id="dlgClose" aria-label="Close">×</button>
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+  </div>
+</dialog>
+
+<script src="js/app.js"></script>
+</body>
+</html>
